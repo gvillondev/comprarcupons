@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { QuantitySelector } from "@/components/checkout/QuantitySelector";
 import { Logo } from "@/components/Logo";
-import { SavedCard } from "@/components/checkout/SavedCard";
+import { PaymentMethods } from "@/components/checkout/PaymentMethods";
 import { useCardDetails } from "@/lib/card";
 import {
   PRODUCT,
@@ -135,9 +135,7 @@ function Checkout() {
 
           <section className="surface-card rounded-2xl p-5 sm:p-7">
             <StepTitle step={2}>Forma de pagamento</StepTitle>
-            <div role="radiogroup" aria-label="Cartões salvos">
-              <SavedCard />
-            </div>
+            <PaymentMethods disabled={processing} />
           </section>
         </div>
 
