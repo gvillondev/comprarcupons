@@ -45,7 +45,7 @@ function Index() {
 
         <section
           aria-labelledby="saldo"
-          className="surface-card relative mt-8 overflow-hidden rounded-3xl border-border-strong p-7 sm:p-9"
+          className="surface-card relative mt-8 overflow-clip rounded-3xl border-border-strong p-7 sm:p-9"
         >
           <span
             aria-hidden
