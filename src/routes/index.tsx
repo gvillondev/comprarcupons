@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Ticket } from "lucide-react";
+import { ArrowUpRight, LoaderCircle, Ticket } from "lucide-react";
 
 import { CouponCode } from "@/components/CouponCode";
 import { Logo } from "@/components/Logo";
-import { formatBalance, useCouponBalance } from "@/lib/balance";
+import { formatBalance, useLoadedCouponBalance } from "@/lib/balance";
 import { firstName, useCardDetails } from "@/lib/card";
 
 export const Route = createFileRoute("/")({
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const card = useCardDetails();
-  const balance = useCouponBalance();
+  const balance = useLoadedCouponBalance();
 
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center px-4 py-10">
@@ -59,13 +59,23 @@ function Index() {
               <Ticket className="size-5" aria-hidden />
             </span>
           </div>
-          <p
-            key={balance}
-            data-testid="balance"
-            className="animate-pop-in relative mt-4 font-mono text-8xl leading-none font-bold tracking-tight text-primary tabular-nums"
-          >
-            {formatBalance(balance)}
-          </p>
+          {balance === null ? (
+            <div
+              role="status"
+              aria-label="Carregando saldo"
+              className="relative mt-4 flex h-24 items-center text-primary"
+            >
+              <LoaderCircle className="size-12 animate-spin" aria-hidden />
+            </div>
+          ) : (
+            <p
+              key={balance}
+              data-testid="balance"
+              className="animate-pop-in relative mt-4 font-mono text-8xl leading-none font-bold tracking-tight text-primary tabular-nums"
+            >
+              {formatBalance(balance)}
+            </p>
+          )}
           <p className="relative mt-3 text-sm text-muted-foreground">
             {balance === 1 ? "Cupom disponível" : "Cupons disponíveis"}
           </p>

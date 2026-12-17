@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 /** Saldo com que toda conta começa. */
 export const DEFAULT_BALANCE = 2;
@@ -45,6 +45,19 @@ function subscribe(onChange: () => void) {
 /** Saldo de cupons; fica salvo apenas neste navegador. */
 export function useCouponBalance(): number {
   return useSyncExternalStore(subscribe, readBalance, () => DEFAULT_BALANCE);
+}
+
+/** Oculta o saldo inicial até terminar o carregamento da área pessoal. */
+export function useLoadedCouponBalance(): number | null {
+  const balance = useCouponBalance();
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoaded(true), 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return loaded ? balance : null;
 }
 
 export function saveBalance(balance: number): boolean {
