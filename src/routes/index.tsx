@@ -1,23 +1,41 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Simulador de Compras — Fazer uma compra" },
+      {
+        name: "description",
+        content: "Simule uma compra online completa, do checkout à confirmação do pedido.",
+      },
+      { property: "og:title", content: "Simulador de Compras — Fazer uma compra" },
+      {
+        property: "og:description",
+        content: "Simule uma compra online completa, do checkout à confirmação do pedido.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="flex min-h-dvh items-center justify-center px-6">
+      <h1 className="sr-only">Simulador de compras</h1>
+      <Link
+        to="/checkout"
+        className="bg-gradient-primary shadow-glow group animate-rise-in inline-flex h-16 items-center gap-5 rounded-full pr-3 pl-8 text-primary-foreground transition hover:brightness-105 active:scale-[0.98] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+      >
+        <span className="font-mono text-sm font-bold tracking-[0.14em] uppercase">
+          Fazer uma compra
+        </span>
+        <span className="flex size-10 items-center justify-center rounded-full bg-primary-foreground/15 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+          <ArrowUpRight className="size-5" aria-hidden />
+        </span>
+      </Link>
+    </main>
   );
 }

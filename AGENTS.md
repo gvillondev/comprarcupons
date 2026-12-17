@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Pricing rules (unit price, discount tiers, totals) live only in `src/lib/pricing.ts`, computed in integer cents; UI never recomputes them. Why: one tested source of truth for money.
+- The app is client-only (no server functions, database or payment integration); the confirmation page rebuilds the order from URL search params. Why: it is a purchase simulation by requirement.
