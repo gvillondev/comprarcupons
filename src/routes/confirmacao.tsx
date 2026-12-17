@@ -126,6 +126,10 @@ function Confirmation() {
         <p className="border-t border-border pt-6 text-center text-sm text-muted-foreground">
           Você receberá os cupons no seu e-mail cadastrado.
         </p>
+
+        <Link to="/" className={`${homeButton} mt-6`}>
+          Voltar à área de Top Creator
+        </Link>
       </article>
     </main>
   );

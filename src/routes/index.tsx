@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight, Ticket } from "lucide-react";
 
+import { CouponCode } from "@/components/CouponCode";
 import { Logo } from "@/components/Logo";
 import { formatBalance, useCouponBalance } from "@/lib/balance";
 import { firstName, useCardDetails } from "@/lib/card";
@@ -68,6 +69,7 @@ function Index() {
           <p className="relative mt-3 text-sm text-muted-foreground">
             {balance === 1 ? "Cupom disponível" : "Cupons disponíveis"}
           </p>
+          <CouponCode />
         </section>
 
         <Link
