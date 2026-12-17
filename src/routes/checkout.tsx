@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 
 import { QuantitySelector } from "@/components/checkout/QuantitySelector";
 import { SavedCard } from "@/components/checkout/SavedCard";
-import { SimulationBadge } from "@/components/checkout/SimulationBadge";
 import {
   PRODUCT,
   calculateOrder,
@@ -17,17 +16,17 @@ import {
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Checkout — Simulador de Compras" },
+      { title: "Checkout — Pacote de Cupons" },
       {
         name: "description",
         content:
-          "Escolha a quantidade de cupons, veja os descontos progressivos e finalize a compra simulada.",
+          "Escolha a quantidade de cupons, veja os descontos progressivos e finalize a compra.",
       },
-      { property: "og:title", content: "Checkout — Simulador de Compras" },
+      { property: "og:title", content: "Checkout — Pacote de Cupons" },
       {
         property: "og:description",
         content:
-          "Escolha a quantidade de cupons, veja os descontos progressivos e finalize a compra simulada.",
+          "Escolha a quantidade de cupons, veja os descontos progressivos e finalize a compra.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -86,7 +85,7 @@ function Checkout() {
   return (
     <div className="min-h-dvh">
       <header className="border-b border-border">
-        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-4 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               to="/"
@@ -99,7 +98,6 @@ function Checkout() {
               Finalizar pedido
             </h1>
           </div>
-          <SimulationBadge />
         </div>
       </header>
 
@@ -200,8 +198,8 @@ function Checkout() {
           </button>
           <p role="status" className="mt-3 text-center text-xs text-muted-foreground">
             {processing
-              ? "Simulando a aprovação do pedido…"
-              : "Simulação: nenhum valor será cobrado."}
+              ? "Processando seu pedido…"
+              : "Revise seu pedido antes de finalizar."}
           </p>
         </aside>
       </main>

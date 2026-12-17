@@ -4,15 +4,15 @@ import { ArrowUpRight } from "lucide-react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Simulador de Compras — Fazer uma compra" },
+      { title: "Pacote de Cupons — Fazer uma compra" },
       {
         name: "description",
-        content: "Simule uma compra online completa, do checkout à confirmação do pedido.",
+        content: "Compre cupons exclusivos com descontos progressivos.",
       },
-      { property: "og:title", content: "Simulador de Compras — Fazer uma compra" },
+      { property: "og:title", content: "Pacote de Cupons — Fazer uma compra" },
       {
         property: "og:description",
-        content: "Simule uma compra online completa, do checkout à confirmação do pedido.",
+        content: "Compre cupons exclusivos com descontos progressivos.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <main className="flex min-h-dvh items-center justify-center px-6">
-      <h1 className="sr-only">Simulador de compras</h1>
+      <h1 className="sr-only">Pacote de Cupons</h1>
       <Link
         to="/checkout"
         className="bg-gradient-primary shadow-glow group animate-rise-in inline-flex h-16 items-center gap-5 rounded-full pr-3 pl-8 text-primary-foreground transition hover:brightness-105 active:scale-[0.98] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"

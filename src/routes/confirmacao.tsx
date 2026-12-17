@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { SimulationBadge } from "@/components/checkout/SimulationBadge";
 import { VisaMark } from "@/components/checkout/VisaMark";
 import {
   MAX_QUANTITY,
@@ -26,11 +25,11 @@ export const Route = createFileRoute("/confirmacao")({
   },
   head: () => ({
     meta: [
-      { title: "Compra realizada — Simulador de Compras" },
-      { name: "description", content: "Confirmação do pedido da sua compra simulada." },
+      { title: "Compra realizada — Pacote de Cupons" },
+      { name: "description", content: "Confirmação do seu pedido de cupons." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Compra realizada — Simulador de Compras" },
-      { property: "og:description", content: "Confirmação do pedido da sua compra simulada." },
+      { property: "og:title", content: "Compra realizada — Pacote de Cupons" },
+      { property: "og:description", content: "Confirmação do seu pedido de cupons." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -65,7 +64,7 @@ function Confirmation() {
         <div className="surface-card w-full max-w-md rounded-2xl p-7 text-center">
           <h1 className="text-xl font-semibold">Nenhuma compra para mostrar</h1>
           <p className="mt-2 mb-6 text-sm text-muted-foreground">
-            Faça uma nova simulação para ver a confirmação do pedido.
+            Faça uma compra para ver a confirmação do pedido.
           </p>
           <Link to="/" className={homeButton}>
             Voltar ao início
@@ -90,7 +89,6 @@ function Confirmation() {
           <p className="mt-2 text-sm text-muted-foreground">
             Pedido <span className="font-mono font-medium text-foreground">{pedido}</span>
           </p>
-          <SimulationBadge className="mt-4" />
         </div>
 
         <dl className="mt-7 divide-y divide-border border-y border-border">

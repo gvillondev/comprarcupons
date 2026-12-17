@@ -77,7 +77,7 @@ export function generateOrderNumber(): string {
   const digits = Math.floor(Math.random() * 1_000_000_000)
     .toString()
     .padStart(9, "0");
-  return `SIM-${digits.slice(0, 3)}-${digits.slice(3)}`;
+  return `PED-${digits.slice(0, 3)}-${digits.slice(3)}`;
 }
 
-export const ORDER_NUMBER_PATTERN = /^SIM-\d{3}-\d{6}$/;
+export const ORDER_NUMBER_PATTERN = /^PED-\d{3}-\d{6}$/;
