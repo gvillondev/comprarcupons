@@ -1,6 +1,6 @@
 export const PRODUCT = {
-  name: "Pacote de Cupons",
-  description: "Cupons exclusivos para utilização em compras.",
+  name: "Cupons de desconto",
+  description: "Cupons exclusivos para uso em nosso site oficial.",
   unitPriceCents: 2990,
 } as const;
 

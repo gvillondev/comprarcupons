@@ -1,15 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
+import { Logo } from "@/components/Logo";
+
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Pacote de Cupons — Fazer uma compra" },
+      { title: "Cupons de desconto — Fazer uma compra" },
       {
         name: "description",
         content: "Compre cupons exclusivos com descontos progressivos.",
       },
-      { property: "og:title", content: "Pacote de Cupons — Fazer uma compra" },
+      { property: "og:title", content: "Cupons de desconto — Fazer uma compra" },
       {
         property: "og:description",
         content: "Compre cupons exclusivos com descontos progressivos.",
@@ -23,8 +25,9 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="flex min-h-dvh items-center justify-center px-6">
-      <h1 className="sr-only">Pacote de Cupons</h1>
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-10 px-6">
+      <h1 className="sr-only">Cupons de desconto</h1>
+      <Logo className="animate-rise-in size-20" />
       <Link
         to="/checkout"
         className="bg-gradient-primary shadow-glow group animate-rise-in inline-flex h-16 items-center gap-5 rounded-full pr-3 pl-8 text-primary-foreground transition hover:brightness-105 active:scale-[0.98] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"

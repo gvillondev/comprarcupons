@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 
+import { Logo } from "@/components/Logo";
 import { VisaMark } from "@/components/checkout/VisaMark";
 import {
   MAX_QUANTITY,
@@ -25,10 +26,10 @@ export const Route = createFileRoute("/confirmacao")({
   },
   head: () => ({
     meta: [
-      { title: "Compra realizada — Pacote de Cupons" },
+      { title: "Compra realizada — Cupons de desconto" },
       { name: "description", content: "Confirmação do seu pedido de cupons." },
       { name: "robots", content: "noindex" },
-      { property: "og:title", content: "Compra realizada — Pacote de Cupons" },
+      { property: "og:title", content: "Compra realizada — Cupons de desconto" },
       { property: "og:description", content: "Confirmação do seu pedido de cupons." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -60,7 +61,8 @@ function Confirmation() {
 
   if (!valid) {
     return (
-      <main className="flex min-h-dvh items-center justify-center px-4">
+      <main className="flex min-h-dvh flex-col items-center justify-center gap-8 px-4">
+        <Logo className="size-12" />
         <div className="surface-card w-full max-w-md rounded-2xl p-7 text-center">
           <h1 className="text-xl font-semibold">Nenhuma compra para mostrar</h1>
           <p className="mt-2 mb-6 text-sm text-muted-foreground">
@@ -77,7 +79,8 @@ function Confirmation() {
   const order = calculateOrder(qtd);
 
   return (
-    <main className="flex min-h-dvh items-center justify-center px-4 py-10">
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-8 px-4 py-10">
+      <Logo className="size-12" />
       <article className="surface-card animate-rise-in w-full max-w-xl rounded-3xl border-border-strong p-6 sm:p-9">
         <div className="flex flex-col items-center text-center">
           <span className="bg-gradient-primary shadow-glow animate-pop-in flex size-16 items-center justify-center rounded-full text-primary-foreground">

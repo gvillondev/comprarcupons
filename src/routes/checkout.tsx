@@ -3,6 +3,7 @@ import { ArrowLeft, Loader2, Lock, Ticket } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import { QuantitySelector } from "@/components/checkout/QuantitySelector";
+import { Logo } from "@/components/Logo";
 import { SavedCard } from "@/components/checkout/SavedCard";
 import {
   PRODUCT,
@@ -16,13 +17,13 @@ import {
 export const Route = createFileRoute("/checkout")({
   head: () => ({
     meta: [
-      { title: "Checkout — Pacote de Cupons" },
+      { title: "Checkout — Cupons de desconto" },
       {
         name: "description",
         content:
           "Escolha a quantidade de cupons, veja os descontos progressivos e finalize a compra.",
       },
-      { property: "og:title", content: "Checkout — Pacote de Cupons" },
+      { property: "og:title", content: "Checkout — Cupons de desconto" },
       {
         property: "og:description",
         content:
@@ -85,7 +86,7 @@ function Checkout() {
   return (
     <div className="min-h-dvh">
       <header className="border-b border-border">
-        <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6">
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               to="/"
@@ -98,6 +99,7 @@ function Checkout() {
               Finalizar pedido
             </h1>
           </div>
+          <Logo />
         </div>
       </header>
 
