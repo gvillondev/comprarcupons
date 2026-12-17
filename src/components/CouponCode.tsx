@@ -27,6 +27,15 @@ export function CouponCode() {
   return (
     <div className="relative mt-6 border-t border-border pt-5">
       <p className="label-mono text-muted-foreground">Meu cupom</p>
+      {copied && (
+        <span
+          data-testid="copied-popup"
+          className="animate-pop-in bg-gradient-primary shadow-glow pointer-events-none absolute top-3.5 right-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-bold tracking-[0.12em] whitespace-nowrap text-primary-foreground uppercase"
+        >
+          <Check className="size-3.5" strokeWidth={3} aria-hidden />
+          Copiado
+        </span>
+      )}
       <div className="mt-3 flex flex-col gap-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
         <div className="flex h-12 min-w-0 items-center justify-between gap-2 rounded-full border border-border bg-background/60 pr-1.5 pl-5">
           <span
@@ -47,15 +56,6 @@ export function CouponCode() {
         </div>
 
         <div className="relative sm:shrink-0">
-          {copied && (
-            <span
-              data-testid="copied-popup"
-              className="animate-pop-in bg-gradient-primary shadow-glow pointer-events-none absolute -top-11 right-0 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-mono text-xs font-bold tracking-[0.12em] whitespace-nowrap text-primary-foreground uppercase"
-            >
-              <Check className="size-3.5" strokeWidth={3} aria-hidden />
-              Copiado
-            </span>
-          )}
           <button
             type="button"
             onClick={handleCopy}
