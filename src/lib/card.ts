@@ -79,3 +79,8 @@ export function resetCardDetails(): void {
   }
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
+
+/** Primeiro nome do titular, usado na saudação da tela inicial. */
+export function firstName(holder: string): string {
+  return holder.trim().split(/\s+/)[0] ?? "";
+}

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { QuantitySelector } from "@/components/checkout/QuantitySelector";
 import { Logo } from "@/components/Logo";
 import { PaymentMethods } from "@/components/checkout/PaymentMethods";
+import { creditCoupons } from "@/lib/balance";
 import { useCardDetails } from "@/lib/card";
 import {
   PRODUCT,
@@ -81,6 +82,7 @@ function Checkout() {
     setProcessing(true);
     const pedido = generateOrderNumber();
     timer.current = setTimeout(() => {
+      creditCoupons(order.quantity);
       void navigate({ to: "/confirmacao", search: { qtd: order.quantity, pedido } });
     }, PROCESSING_MS);
   }
