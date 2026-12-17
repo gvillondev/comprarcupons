@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, RotateCcw } from "lucide-react";
+import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { SimulationBadge } from "@/components/checkout/SimulationBadge";
@@ -121,12 +121,8 @@ function Confirmation() {
           </p>
         </div>
 
-        <Link to="/" className={homeButton}>
-          <RotateCcw className="size-4" aria-hidden />
-          Nova simulação
-        </Link>
-        <p className="mt-4 text-center text-xs text-muted-foreground">
-          Esta é uma compra simulada. Nenhum valor foi cobrado.
+        <p className="border-t border-border pt-6 text-center text-sm text-muted-foreground">
+          Você receberá os cupons no seu e-mail cadastrado.
         </p>
       </article>
     </main>
