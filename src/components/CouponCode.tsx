@@ -27,12 +27,12 @@ export function CouponCode() {
   return (
     <div className="relative mt-6 border-t border-border pt-5">
       <p className="label-mono text-muted-foreground">Meu cupom</p>
-      <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+      <div className="mt-3 flex flex-col gap-3 sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
         <div className="flex h-12 min-w-0 items-center justify-between gap-2 rounded-full border border-border bg-background/60 pr-1.5 pl-5">
           <span
             data-testid="coupon-code"
             aria-label="Cupom oculto"
-            className="min-w-0 truncate font-mono text-lg tracking-[0.3em] text-foreground"
+            className="font-mono text-lg tracking-[0.3em] whitespace-nowrap text-foreground"
           >
             {HIDDEN_CODE}
           </span>
@@ -46,7 +46,7 @@ export function CouponCode() {
           </button>
         </div>
 
-        <div className="relative shrink-0">
+        <div className="relative sm:shrink-0">
           {copied && (
             <span
               data-testid="copied-popup"
@@ -59,7 +59,7 @@ export function CouponCode() {
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex h-12 items-center gap-2 rounded-full border border-border-strong bg-accent px-5 font-mono text-xs font-bold tracking-[0.12em] text-primary uppercase transition hover:brightness-125 active:scale-[0.97] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-border-strong bg-accent px-5 font-mono text-xs font-bold tracking-[0.12em] text-primary uppercase transition hover:brightness-125 active:scale-[0.97] focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <Copy className="size-4" aria-hidden />
             Copiar cupom
