@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ConfirmacaoRouteImport } from './routes/confirmacao'
+import { Route as TitularRouteImport } from './routes/titular'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const ConfirmacaoRoute = ConfirmacaoRouteImport.update({
   path: '/confirmacao',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TitularRoute = TitularRouteImport.update({
+  id: '/titular',
+  path: '/titular',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
   '/confirmacao': typeof ConfirmacaoRoute
+  '/titular': typeof TitularRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
   '/confirmacao': typeof ConfirmacaoRoute
+  '/titular': typeof TitularRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/checkout': typeof CheckoutRoute
   '/confirmacao': typeof ConfirmacaoRoute
+  '/titular': typeof TitularRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/checkout' | '/confirmacao'
+  fullPaths: '/' | '/checkout' | '/confirmacao' | '/titular'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/checkout' | '/confirmacao'
-  id: '__root__' | '/' | '/checkout' | '/confirmacao'
+  to: '/' | '/checkout' | '/confirmacao' | '/titular'
+  id: '__root__' | '/' | '/checkout' | '/confirmacao' | '/titular'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CheckoutRoute: typeof CheckoutRoute
   ConfirmacaoRoute: typeof ConfirmacaoRoute
+  TitularRoute: typeof TitularRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConfirmacaoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/titular': {
+      id: '/titular'
+      path: '/titular'
+      fullPath: '/titular'
+      preLoaderRoute: typeof TitularRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CheckoutRoute: CheckoutRoute,
   ConfirmacaoRoute: ConfirmacaoRoute,
+  TitularRoute: TitularRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

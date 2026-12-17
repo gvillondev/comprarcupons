@@ -1,10 +1,11 @@
 import { Check } from "lucide-react";
 
-import { SAVED_CARD } from "@/lib/pricing";
+import { useCardDetails } from "@/lib/card";
 
 import { VisaMark } from "./VisaMark";
 
 export function SavedCard() {
+  const card = useCardDetails();
   return (
     <div
       role="radio"
@@ -15,9 +16,9 @@ export function SavedCard() {
       <VisaMark />
       <div className="min-w-0">
         <p className="font-mono text-sm font-medium tracking-wider text-foreground sm:text-base">
-          <span className="hidden sm:inline">•••• •••• </span>•••• {SAVED_CARD.last4}
+          <span className="hidden sm:inline">•••• •••• </span>•••• {card.last4}
         </p>
-        <p className="mt-0.5 truncate text-sm text-muted-foreground">{SAVED_CARD.holder}</p>
+        <p className="mt-0.5 truncate text-sm text-muted-foreground">{card.holder}</p>
         <p className="mt-1 text-xs font-medium text-primary">Cartão selecionado</p>
       </div>
       <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">

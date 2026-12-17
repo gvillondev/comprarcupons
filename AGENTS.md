@@ -31,4 +31,4 @@ use the editor.
 
 ## Project rules
 - Pricing rules (unit price, discount tiers, totals) live only in `src/lib/pricing.ts`, computed in integer cents; UI never recomputes them. Why: one tested source of truth for money.
-- The app is client-only (no server functions, database or payment integration); the confirmation page rebuilds the order from URL search params. Why: it is a purchase simulation by requirement.
+- The app is client-only (no server functions, database or payment integration); the confirmation page rebuilds the order from URL search params, and the displayed card holder and last digits are read through `useCardDetails` in `src/lib/card.ts` (browser localStorage, edited at /titular). Why: it is a purchase simulation by requirement.

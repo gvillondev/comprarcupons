@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { QuantitySelector } from "@/components/checkout/QuantitySelector";
 import { Logo } from "@/components/Logo";
 import { SavedCard } from "@/components/checkout/SavedCard";
+import { useCardDetails } from "@/lib/card";
 import {
   PRODUCT,
   calculateOrder,
@@ -66,6 +67,7 @@ function Checkout() {
   const [processing, setProcessing] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const order = calculateOrder(quantity);
+  const card = useCardDetails();
 
   useEffect(
     () => () => {
@@ -174,7 +176,7 @@ function Checkout() {
             </div>
             {order.savingsCents > 0 && (
               <p className="mt-1 text-sm text-muted-foreground">
-                <s>{formatBRL(order.subtotalCents)}</s> · no cartão Visa final 8536
+                <s>{formatBRL(order.subtotalCents)}</s> · no cartão Visa final {card.last4}
               </p>
             )}
           </div>

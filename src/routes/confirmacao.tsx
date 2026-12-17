@@ -4,12 +4,12 @@ import type { ReactNode } from "react";
 
 import { Logo } from "@/components/Logo";
 import { VisaMark } from "@/components/checkout/VisaMark";
+import { useCardDetails } from "@/lib/card";
 import {
   MAX_QUANTITY,
   MIN_QUANTITY,
   ORDER_NUMBER_PATTERN,
   PRODUCT,
-  SAVED_CARD,
   calculateOrder,
   couponLabel,
   formatBRL,
@@ -52,6 +52,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 
 function Confirmation() {
   const { qtd, pedido } = Route.useSearch();
+  const card = useCardDetails();
   const valid =
     qtd !== undefined &&
     qtd >= MIN_QUANTITY &&
@@ -110,7 +111,7 @@ function Confirmation() {
           <Row label="Forma de pagamento">
             <span className="inline-flex items-center gap-2.5">
               <VisaMark className="h-6 w-10 [&_svg]:h-3" />
-              <span className="font-mono">•••• {SAVED_CARD.last4}</span>
+              <span className="font-mono">•••• {card.last4}</span>
             </span>
           </Row>
         </dl>
